@@ -12,14 +12,14 @@ A production engineering skill pack for AI coding agents (**Antigravity**, **Cla
 Install both skills at once using the Vercel Skills CLI:
 
 ```bash
-npx skills add ehabzimam10-droid/production-software-skills
+npx skills add Ehab-Qasem/production-software-skills
 ```
 
 Or install individually:
 
 ```bash
-npx skills add ehabzimam10-droid/production-software-skills --skill production-software-builder
-npx skills add ehabzimam10-droid/production-software-skills --skill production-software-auditor
+npx skills add Ehab-Qasem/production-software-skills --skill production-software-builder
+npx skills add Ehab-Qasem/production-software-skills --skill production-software-auditor
 ```
 
 ---
