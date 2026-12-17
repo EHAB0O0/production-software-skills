@@ -1,7 +1,7 @@
 # Production Software Skills
 
 > **مهارات هندسة وبناء البرمجيات الإنتاجية (للذكاء الاصطناعي والوكلاء البرمجيين):**  
-> حزمة مفتوحة المصدر تضم مهارتين متكاملتين مُقطّرتين من أكثر من 100 دراسة فشل إنتاجي، تقارير أمان عالمية، ومراجعات هندسية — لمنع كوارث الـ Vibe Coding وبناء برمجيات آمنة وقابلة للتوسع من المرة الأولى.
+> حزمة مفتوحة المصدر تضم مهارتين متكاملتين مُقطّرتين من أكثر من 100 دراسة فشل إنتاجي، تقارير أمان عالمية، ومراجعات هندسية — **تتطور أسبوعياً بشكل مستمر** بناءً على أحدث تقارير الأمان ومراجعات الكود لمنع كوارث الـ Vibe Coding وبناء برمجيات آمنة وقابلة للتوسع من المرة الأولى.
 
 A production engineering skill pack for AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, **Cline**, etc.), distilled from 100+ real-world production post-mortems, OWASP advisories, and senior codebase audits.
 
@@ -20,6 +20,22 @@ Or install individually:
 ```bash
 npx skills add Ehab-Qasem/production-software-skills --skill production-software-builder
 npx skills add Ehab-Qasem/production-software-skills --skill production-software-auditor
+```
+
+---
+
+## Continuously Evolving (Weekly Updates)
+
+> **تحديث تلقائي مستمر:** هذه المهارات ليست ثابتة؛ تخضع لدورة تقطير أسبوعية آلية (كل جمعة) لفحص أحدث تقارير الحوادث (`Post-mortems`)، ثغرات `CVEs`، ومراجعات الكود المولّد بالذكاء الاصطناعي ودمج الأنماط الحقيقية الجديدة فقط.
+
+Both skills are **actively maintained and continuously evolved** on an automated weekly distillation cycle:
+- Real-world AI coding failure modes are harvested continuously from production post-mortems, security advisories/CVEs, and live codebase audits.
+- Only net-new, evidence-backed failure modes and sharper audit detection patterns are merged—keeping `SKILL.md` concise while placing stack-specific details in `references/`.
+
+Pull the latest rules anytime:
+
+```bash
+npx skills update
 ```
 
 ---
