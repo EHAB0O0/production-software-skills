@@ -2,8 +2,9 @@
 
 Load when building or modifying Three.js, WebGL, or real-time Canvas experiences.
 
-## Explicit Resource Disposal
-- Dispose every geometry, material, texture, render target, and renderer inside component unmount cleanup, and cancel active animation frames:
+## Explicit Resource Disposal & Lifecycle Isolation
+- **Never Recreate `WebGLRenderer` on State Toggles:** Keep `new THREE.WebGLRenderer()` inside a stable mount effect (`[]`) and update uniforms/materials reactively—or force a clean remount with `key={theme}`. Putting mutable UI state (like `isDark`) in the `WebGLRenderer` `useEffect` dependency array leaks asynchronous GPU contexts and hits browser context limits (`~8` Safari, `~16` Chrome).
+- Dispose every geometry, material, texture (`material.map`, etc.), render target, and renderer inside component unmount cleanup, and cancel active animation frames:
   ```typescript
   useEffect(() => {
     // setup scene, geometry, material, texture, renderer...
@@ -19,7 +20,7 @@ Load when building or modifying Three.js, WebGL, or real-time Canvas experiences
     };
   }, []);
   ```
-- Traverse loaded GLTF/group hierarchies on unmount to dispose child meshes and materials recursively.
+- Traverse loaded GLTF/group hierarchies on unmount to recursively dispose child meshes, material arrays, and textures.
 
 ## Mobile GPU & Frame-Rate Safety
 - Cap device pixel ratio to avoid thermal throttling on 3x/4x mobile screens:

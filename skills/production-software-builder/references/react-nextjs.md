@@ -3,8 +3,8 @@
 Load when building or refactoring React or Next.js applications.
 
 ## Hydration & Lifecycle
-- **Deterministic Initial Render:** Keep `window`, `localStorage`, `navigator`, `Math.random()`, and locale-dependent `new Date()` out of the initial SSR render tree. Guard client-only branches behind a `useEffect` mounted flag or dynamic import with `{ ssr: false }`.
-- **Effect Hygiene:** Memoize unstable object/function dependencies (`useCallback`, `useMemo`) to prevent infinite re-render loops. Always return a cleanup function for event listeners, timers, `AbortController`, and subscriptions.
+- **Deterministic Initial Render:** Keep `window`, `localStorage`, `navigator`, `Math.random()`, and bare `new Date().toLocaleString()` out of the initial SSR render tree. Specify explicit `locale` and `timeZone` via `Intl.DateTimeFormat`, use valid HTML nesting (never `<div>` inside `<p>` or `<button>`), and use `useSyncExternalStore` with `getServerSnapshot` (or `useEffect` / `{ ssr: false }`) for browser stores. Never mask hydration mismatches with `suppressHydrationWarning`.
+- **Effect Hygiene:** Memoize unstable object/function dependencies (`useCallback`, `useMemo`) to prevent infinite re-render loops. Never trap large datasets inside `useCallback`/closures registered on long-lived external listeners (store mutable data in `useRef`). Always return a cleanup function for event listeners, timers, subscriptions, and async `fetch` calls (`AbortController` / cancellation flag).
 - **Server vs. Client Boundaries:** Keep data fetching, secrets, and heavy dependencies in Server Components or Route Handlers; add `'use client'` only at interactive leaf components.
 
 ## Performance & Bundle Hygiene
