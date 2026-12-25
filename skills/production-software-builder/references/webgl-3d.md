@@ -20,7 +20,11 @@ Load when building or modifying Three.js, WebGL, or real-time Canvas experiences
     };
   }, []);
   ```
-- Traverse loaded GLTF/group hierarchies on unmount to recursively dispose child meshes, material arrays, and textures.
+- Traverse loaded GLTF/group hierarchies on unmount to recursively dispose child meshes, material arrays, and all texture properties (`Object.values(mat)`)—calling `scene.clear()` alone does **not** free GPU VRAM and triggers WebGL Context Loss on Hot Reload or route changes.
+
+## React Three Fiber (R3F) & AI 3D Asset Pipeline
+- **R3F Frame-Loop Safety:** Mutate Three.js objects directly via `useRef` inside `useFrame`—never call `setState` at 60fps inside `useFrame`, never pair `useEffect` with manual `requestAnimationFrame`, memoize `new THREE.*Geometry`/`Material` with `useMemo` (disposing on unmount) + `<Instances>` for repeated meshes, and keep shared 3D state in Zustand slice subscriptions instead of React Context.
+- **Compress 3D Assets (`<= 8 MB`):** Never ship raw AI-generated GLB meshes (~25 MB); optimize meshes via `meshoptimizer` (SIMD byte-stream decode, avoiding main-thread Draco WASM stalls) and convert textures to WebP.
 
 ## Mobile GPU & Frame-Rate Safety
 - Cap device pixel ratio to avoid thermal throttling on 3x/4x mobile screens:
